@@ -70,6 +70,14 @@ SDT reads the current version and release location from `appinfo.ini`. If a newe
 │   └── UpdaterTests.cs
 ├── CDPSniffer.slnx
 ├── appinfo.ini                       # Version and release metadata
+├── installer/                        # Inno Setup installer sources
+│   ├── InnoDependency/
+│   │   ├── CodeDependencies.iss      # .NET runtime detection and installation
+│   │   └── README.md                 # Upstream source information
+│   ├── installscript.iss             # Installer configuration and actions
+│   ├── InstImage.bmp                 # Installer wizard artwork
+│   ├── InstImageSmall.bmp
+│   └── npcap-1.90.exe                # Bundled packet-capture driver installer
 ├── LICENSE
 └── README.md
 ```
@@ -92,6 +100,8 @@ The test project uses:
 - `MSTest.TestAdapter`
 - `MSTest.TestFramework`
 
+Building a custom installer additionally requires Inno Setup 6.7 or newer; the installer was tested with version 7.1.1.
+
 The Windows CI workflow currently installs .NET SDK 8 and 10.
 
 ## 🚀 Running the Application
@@ -104,6 +114,40 @@ From the solution directory, the application can also be restored and started wi
 dotnet restore CDPSniffer.slnx
 dotnet run --project CDPSniffer\CDPSniffer.csproj
 ```
+
+## 📦 Building a Custom Installer
+
+The `installer` directory contains the Inno Setup script and the files it needs. The installer is built for the application version in the published `Discovery.exe` and reads the root `appinfo.ini` from GitHub's raw file endpoint when checking for a newer release. The metadata file is not duplicated under `installer`.
+
+### Prerequisites
+
+- Windows and the .NET 8 SDK
+- [Inno Setup](https://jrsoftware.org/isinfo.php) 6.7 or newer (tested with version 7.1.1)
+- [Npcap](https://npcap.com/) installer `npcap-1.90.exe` and installer artwork in `installer`
+- [InnoDependencyInstaller](https://github.com/DomGries/InnoDependencyInstaller), which provides `CodeDependencies.iss`
+- Internet access when the .NET 8 Desktop Runtime is not already installed, and for the optional version check
+
+### Build steps
+
+Run these commands from the repository root:
+
+```powershell
+dotnet restore CDPSniffer.slnx
+dotnet publish CDPSniffer\CDPSniffer.csproj --configuration Release --output CDPSniffer\bin\Release\net8.0-windows
+& "C:\Program Files\Inno Setup 7\ISCC.exe" installer\installscript.iss
+```
+
+The publish output path matches `ReleaseDir` in `installer\installscript.iss`. Confirm that `CDPSniffer\bin\Release\net8.0-windows\Discovery.exe` exists before compiling the Inno Setup script; Inno Setup packages the published files but does not build the application. The script reads the file version from `Discovery.exe` and copies the executable, its DLL dependencies, configuration files and JSON runtime files into the installer. Inno Setup writes the installer to `installer\Output`.
+
+### What the installer does
+
+1. Checks the root `appinfo.ini` hosted on GitHub with a bounded request timeout. If it finds a newer version, it offers to open the release page and stops the current setup if the page opens successfully. If the page cannot be opened, it reports the error and continues setup.
+2. Checks for the .NET 8 Desktop Runtime. If it is missing, InnoDependencyInstaller downloads and installs it; the dependency script includes checksum validation and retries for failed downloads.
+3. Installs SDT under Program Files, creates Start Menu shortcuts, and registers an uninstaller. The setup requires administrator privileges.
+4. Runs the bundled Npcap installer if the Npcap service is not installed. If Npcap is present, the wizard offers an optional task to reinstall or update it.
+5. Offers to start SDT after installation.
+
+The installer downloads the .NET runtime only when it is missing. Npcap is bundled with the installer, so its setup does not depend on a separate Npcap download.
 
 ## 🧪 Testing
 
