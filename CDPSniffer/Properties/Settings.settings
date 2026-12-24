@@ -1,0 +1,24 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CDPSniffer.Properties" GeneratedClassName="Settings">
+	<Profiles />
+	<Settings>
+		<Setting Name="Filter" Type="System.String" Scope="User">
+			<Value Profile="(Default)">^nat\-\d+\.starnet\.cz$</Value>
+		</Setting>
+		<Setting Name="VersionINIFile" Type="System.String" Scope="Application">
+			<Value Profile="(Default)">https://raw.githubusercontent.com/cizekmilan/starnet-discovery-tool/main/appinfo.ini</Value>
+		</Setting>
+		<Setting Name="AlwaysOnTop" Type="System.Boolean" Scope="User">
+			<Value Profile="(Default)">False</Value>
+		</Setting>
+		<Setting Name="NATFilter" Type="System.String" Scope="Application">
+			<Value Profile="(Default)">^nat\-\d+\.starnet\.cz$</Value>
+		</Setting>
+		<Setting Name="cbFilter" Type="System.Boolean" Scope="User">
+			<Value Profile="(Default)">True</Value>
+		</Setting>
+		<Setting Name="TechnicalVisibleColumns" Type="System.String" Scope="User">
+            <Value Profile="(Default)">interface</Value>
+		</Setting>
+	</Settings>
+</SettingsFile>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CDPSniffer/CDPSniffer.csproj" />
+  <Project Path="CDPSnifferTest/CDPSnifferTest.csproj" />
+</Solution>
