@@ -11,6 +11,7 @@ STARNET Discovery Tool (SDT) captures CDP frames from all user-enabled network i
 - Monitor all enabled network interfaces simultaneously; choose the interfaces in settings and pause or resume each one individually.
 - Decode device identifiers, addresses, ports, platform and software details, capabilities, VLAN data and other CDP fields.
 - Filter records by Device ID using a regular expression.
+- Save up to 10 named filter presets, including the default `NATy` preset.
 - Group and sort records, and choose which technical columns are visible.
 - Inspect individual frames, copy their hexadecimal data and export them as `.pcap` files.
 - Retain the latest 500 records in the live list with FIFO eviction.
@@ -34,7 +35,7 @@ The application runs packet capture concurrently on every enabled network interf
 
 ## 📋 Record List and Filtering
 
-Records can be grouped by Device ID, sorted by visible columns and filtered with a regular expression. The technical view has configurable columns; the selection can be reset to its default layout. The list keeps up to 500 records and removes the oldest records first.
+Records can be grouped by Device ID, sorted by visible columns and filtered with a regular expression. Settings include a `NATy` preset (`^nat\-\d+\.starnet\.cz$`) when preset storage is first initialized. Save up to 10 named presets and remove the selected preset from the list. Selecting a preset loads and applies its regular expression. Removing a preset leaves the current filter expression intact, and the initial `NATy` preset is not recreated after deletion. The most recently used regular expression is saved separately and is not added to the preset list automatically. The technical view has configurable columns; the selection can be reset to its default layout. The list keeps up to 500 records and removes the oldest records first.
 
 ## 📦 Packet Inspection and Export
 
@@ -52,7 +53,7 @@ SDT reads the current version and release location from `appinfo.ini`. If a newe
 │   └── workflows/
 │       └── ci.yml                    # Windows restore, build and test workflow
 ├── CDPSniffer/                       # Windows Forms application
-│   ├── GUI/                          # Main window, settings and dialogs
+│   ├── GUI/                          # Main window, settings, filter presets and dialogs
 │   ├── Properties/                   # Application settings and resources
 │   ├── BoundedList.cs                # Fixed-capacity FIFO collection
 │   ├── CdpPacket.cs                  # Ethernet and CDP frame parser
@@ -135,7 +136,7 @@ Current status:
 
 - ✅ simultaneous live capture from all enabled interfaces
 - ✅ CDP parsing and decoded record display
-- ✅ regular-expression filtering and configurable columns
+- ✅ regular-expression filtering with saved presets and configurable columns
 - ✅ packet inspection, hexadecimal copy and `.pcap` export
 - ✅ bounded FIFO history and automated tests
 - ✅ Windows CI workflow for restore, build and tests

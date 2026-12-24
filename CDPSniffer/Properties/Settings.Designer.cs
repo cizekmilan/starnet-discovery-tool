@@ -34,6 +34,30 @@ namespace CDPSniffer.Properties {
                 this["Filter"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("[]")]
+        public string SavedFilterPresets {
+            get {
+                return ((string)(this["SavedFilterPresets"]));
+            }
+            set {
+                this["SavedFilterPresets"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool FilterPresetsInitialized {
+            get {
+                return ((bool)(this["FilterPresetsInitialized"]));
+            }
+            set {
+                this["FilterPresetsInitialized"] = value;
+            }
+        }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -54,15 +78,6 @@ namespace CDPSniffer.Properties {
             }
             set {
                 this["AlwaysOnTop"] = value;
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("^nat\\-\\d+\\.starnet\\.cz$")]
-        public string NATFilter {
-            get {
-                return ((string)(this["NATFilter"]));
             }
         }
         

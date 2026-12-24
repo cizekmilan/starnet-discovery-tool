@@ -12,7 +12,7 @@
     <Company>STARNET, s.r.o.</Company>
     <Product>STARNET Discovery Tool</Product>
     <Copyright>Copyright © 2026</Copyright>
-    <Version>3.0.3</Version>
+    <Version>3.0.4</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Authors>Milan Čížek</Authors>
     <AssemblyName>Discovery</AssemblyName>
