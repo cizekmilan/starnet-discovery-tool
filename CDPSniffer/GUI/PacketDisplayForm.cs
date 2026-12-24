@@ -252,7 +252,11 @@
         {
             if (_newVersionLink?.Tag is string downloadUrl)
             {
-                System.Diagnostics.Process.Start(downloadUrl);
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = downloadUrl,
+                    UseShellExecute = true
+                });
             }
         }
 
