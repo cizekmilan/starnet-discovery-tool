@@ -84,7 +84,7 @@ SDT reads the current version and release location from `appinfo.ini`. If a newe
 Main NuGet packages:
 
 - `SharpPcap`
-- `ObjectListView.Official`
+- `ObjectListView.Repack.NET6Plus`
 
 The test project uses:
 
